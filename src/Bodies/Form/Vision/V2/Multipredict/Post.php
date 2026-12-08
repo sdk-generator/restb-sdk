@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace RestbSDK\Requests\Vision\V2\Multipredict;
+namespace RestbSDK\Bodies\Form\Vision\V2\Multipredict;
 
-final class Post extends \SDKGenerator\Runtime\DTO
+final class Post extends \SDKGenerator\Runtime\FormBody
 {
     public const array REQUIRED_FIELDS = [
         'image_base64',

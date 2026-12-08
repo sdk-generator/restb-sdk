@@ -15,10 +15,13 @@ final class Predict extends \RestbSDK\Client
     /**
      * Run one model on an image (image by URL)
      */
-    public function get(\RestbSDK\GetParams\Vision\V2\Predict $params): \RestbSDK\Responses\Vision\V2\Predict\PredictMapResponse
+    public function get(?\RestbSDK\Params\Query\Vision\V2\Predict\Get $query = null): \RestbSDK\Responses\Vision\V2\Predict\PredictMapResponse
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \RestbSDK\Responses\Vision\V2\Predict\PredictMapResponse $result */
-        $result = $this->executeArguments(self::operation(self::GET), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
 
@@ -32,10 +35,13 @@ final class Predict extends \RestbSDK\Client
     /**
      * Run one model on an image (image as base64 in the body)
      */
-    public function post(\RestbSDK\PostParams\Vision\V2\Predict $params): \RestbSDK\Responses\Vision\V2\Predict\PostMap\PredictMapResponse
+    public function post(\RestbSDK\Bodies\Form\Vision\V2\Predict\Post $body, ?\RestbSDK\Params\Query\Vision\V2\Predict\Post $query = null): \RestbSDK\Responses\Vision\V2\Predict\PostMap\PredictMapResponse
     {
+        if ($query === null) {
+            throw new \InvalidArgumentException('Required query parameters are absent.');
+        }
         /** @var \RestbSDK\Responses\Vision\V2\Predict\PostMap\PredictMapResponse $result */
-        $result = $this->executeArguments(self::operation(self::POST), parameters: $params);
+        $result = $this->executeInputs(self::operation(self::POST), body: $body, query: $query);
         return $result;
     }
 }

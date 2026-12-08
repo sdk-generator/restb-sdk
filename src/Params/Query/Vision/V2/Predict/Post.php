@@ -2,24 +2,24 @@
 
 declare(strict_types=1);
 
-namespace RestbSDK\PostParams\Vision\V2;
+namespace RestbSDK\Params\Query\Vision\V2\Predict;
 
-final class Predict extends \SDKGenerator\Runtime\DTO
+final class Post extends \SDKGenerator\Runtime\QueryParams
 {
     public const array REQUIRED_FIELDS = [
         'client_key',
-        'body',
     ];
     public const array OPERATION_FIELDS = [
-        'path' => [],
         'query' => [
             'client_key' => 'client_key',
         ],
-        'header' => [],
     ];
 
-    public const bool OPERATION_BODY = true;
-
     public string $client_key;
-    public \RestbSDK\Requests\Vision\V2\Predict\Post $body;
+
+    public function __construct(string $client_key)
+    {
+        $this->client_key = $client_key;
+        $this->validateLevel('request');
+    }
 }
