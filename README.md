@@ -35,16 +35,16 @@ composer require sdk-generator/restb-sdk
 <?php
 use RestbSDK\Configuration;
 use RestbSDK\RestbAiVisionAPISDK;
-use RestbSDK\GetParams\Vision\V2\Multipredict as MultipredictParams;
+use RestbSDK\Params\Query\Vision\V2\Multipredict\Get as MultipredictParams;
 use RestbSDK\Vision\V2\Multipredict;
 
 RestbAiVisionAPISDK::configure(new Configuration()); // https://api-us.restb.ai by default
 
-$result = Multipredict::get(new MultipredictParams((object) [
-    'client_key' => getenv('RESTB_CLIENT_KEY') ?: '',
-    'model_id' => 're_roomtype_global_v2,re_features_v4',
-    'image_url' => 'https://demo.restb.ai/images/demo/demo-1.jpg',
-]));
+$result = Multipredict::get(new MultipredictParams(
+    client_key: getenv('RESTB_CLIENT_KEY') ?: '',
+    model_id: 're_roomtype_global_v2,re_features_v4',
+    image_url: 'https://demo.restb.ai/images/demo/demo-1.jpg',
+));
 
 echo json_encode($result), "\n";
 ```
@@ -80,7 +80,7 @@ try {
 ## Good to know
 
 - Restb.ai keeps its documentation behind a client login: this contract is deliberately small and its answers are free-form JSON (see NOTICE.md).
-- Version `0.1.0` is a first release: the API of the SDK follows the contract, and a regenerated contract can rename classes. Pin a version.
+- The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
 - The SDK has been checked against its contract (generation, static analysis, serialization of requests); it has not been run against the live service unless the section above says so. Use test credentials first.
 
 ## Documentation
