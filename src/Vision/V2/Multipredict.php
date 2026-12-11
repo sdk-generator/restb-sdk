@@ -10,7 +10,7 @@ final class Multipredict extends \RestbSDK\RestbAiVisionAPISDK
     /**
      * Run several models on an image (image by URL)
      */
-    public static function get(?\RestbSDK\Params\Query\Vision\V2\Multipredict\Get $query = null): \RestbSDK\Responses\Vision\V2\Multipredict\MultipredictMapResponse
+    public static function get(?\RestbSDK\Params\Query\Vision\V2\Multipredict\Get $query = null): \stdClass
     {
         return self::client()->resource(\RestbSDK\Resources\Vision\V2\Multipredict::class)->get($query);
     }
@@ -19,7 +19,7 @@ final class Multipredict extends \RestbSDK\RestbAiVisionAPISDK
     /**
      * Run several models on an image (image as base64 in the body)
      */
-    public static function post(\RestbSDK\Bodies\Form\Vision\V2\Multipredict\Post $body, ?\RestbSDK\Params\Query\Vision\V2\Multipredict\Post $query = null): \RestbSDK\Responses\Vision\V2\Multipredict\PostMap\MultipredictMapResponse
+    public static function post(\RestbSDK\Bodies\Form\Vision\V2\Multipredict\Post $body, ?\RestbSDK\Params\Query\Vision\V2\Multipredict\Post $query = null): \stdClass
     {
         return self::client()->resource(\RestbSDK\Resources\Vision\V2\Multipredict::class)->post($body, $query);
     }

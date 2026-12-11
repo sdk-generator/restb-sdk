@@ -9,11 +9,8 @@ final class Post extends \SDKGenerator\Runtime\QueryParams
     public const array REQUIRED_FIELDS = [
         'client_key',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'client_key' => 'client_key',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public string $client_key;
 

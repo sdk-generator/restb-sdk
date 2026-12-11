@@ -9,18 +9,18 @@ final class Multipredict extends \RestbSDK\Client
     private const array GET = [
         'method' => 'GET',
         'path' => '/vision/v2/multipredict',
-        'responseType' => '\\RestbSDK\\Responses\\Vision\\V2\\Multipredict\\MultipredictMapResponse',
+        'responseType' => '\\stdClass',
     ];
 
     /**
      * Run several models on an image (image by URL)
      */
-    public function get(?\RestbSDK\Params\Query\Vision\V2\Multipredict\Get $query = null): \RestbSDK\Responses\Vision\V2\Multipredict\MultipredictMapResponse
+    public function get(?\RestbSDK\Params\Query\Vision\V2\Multipredict\Get $query = null): \stdClass
     {
         if ($query === null) {
             throw new \InvalidArgumentException('Required query parameters are absent.');
         }
-        /** @var \RestbSDK\Responses\Vision\V2\Multipredict\MultipredictMapResponse $result */
+        /** @var \stdClass $result */
         $result = $this->executeInputs(self::operation(self::GET), query: $query);
         return $result;
     }
@@ -28,19 +28,19 @@ final class Multipredict extends \RestbSDK\Client
     private const array POST = [
         'method' => 'POST',
         'path' => '/vision/v2/multipredict',
-        'responseType' => '\\RestbSDK\\Responses\\Vision\\V2\\Multipredict\\PostMap\\MultipredictMapResponse',
+        'responseType' => '\\stdClass',
         'requestMediaType' => 'application/x-www-form-urlencoded',
     ];
 
     /**
      * Run several models on an image (image as base64 in the body)
      */
-    public function post(\RestbSDK\Bodies\Form\Vision\V2\Multipredict\Post $body, ?\RestbSDK\Params\Query\Vision\V2\Multipredict\Post $query = null): \RestbSDK\Responses\Vision\V2\Multipredict\PostMap\MultipredictMapResponse
+    public function post(\RestbSDK\Bodies\Form\Vision\V2\Multipredict\Post $body, ?\RestbSDK\Params\Query\Vision\V2\Multipredict\Post $query = null): \stdClass
     {
         if ($query === null) {
             throw new \InvalidArgumentException('Required query parameters are absent.');
         }
-        /** @var \RestbSDK\Responses\Vision\V2\Multipredict\PostMap\MultipredictMapResponse $result */
+        /** @var \stdClass $result */
         $result = $this->executeInputs(self::operation(self::POST), body: $body, query: $query);
         return $result;
     }
