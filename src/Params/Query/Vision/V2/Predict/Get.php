@@ -11,13 +11,8 @@ final class Get extends \SDKGenerator\Runtime\QueryParams
         'image_url',
         'model_id',
     ];
-    public const array OPERATION_FIELDS = [
-        'query' => [
-            'client_key' => 'client_key',
-            'image_url' => 'image_url',
-            'model_id' => 'model_id',
-        ],
-    ];
+
+    protected const bool USES_WIRE_ATTRIBUTES = false;
 
     public string $client_key;
     public string $image_url;
