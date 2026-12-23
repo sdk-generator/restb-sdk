@@ -11,6 +11,10 @@ Send a photo by URL or as base64 and get the predictions of one or several Restb
 
 > Unofficial. Not affiliated with, endorsed by or supported by Restb.ai. See [NOTICE.md](NOTICE.md).
 
+## Runtime 4 preview
+
+Import [`Post`](docs/OPERATIONS.md#dto-imports) from `RestbSDK\DTOs\Vision\V2\Predict`. The following sections describe the published Runtime 3 package.
+
 ## Why this SDK
 
 - `predict` and `multipredict`, by URL (GET) or by image (POST).

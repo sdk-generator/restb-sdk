@@ -6,7 +6,7 @@ namespace RestbSDK\Api;
 use \UnexpectedValueException;
 use \RestbSDK\RestbSDK;
 use \RestbSDK\Collections\ValueMap;
-use \RestbSDK\DTO\PredictByImageBody;
+use \RestbSDK\DTOs\Vision\V2\Predict\Post;
 use \RestbSDK\Query\{ClientKeyImageUrlModelIdQuery, ClientKeyQuery};
 use \SDKClient\Methods;
 use \SDKRuntime\Connector;
@@ -30,7 +30,7 @@ final class VisionV2PredictApi extends RestbSDK
 
     public static function post(
         ClientKeyQuery $query,
-        PredictByImageBody $body,
+        Post $body,
         ?Connector $connector = null,
         string|int|null $server = null,
     ): ValueMap {
