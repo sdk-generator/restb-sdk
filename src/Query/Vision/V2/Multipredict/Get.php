@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-namespace RestbSDK\Query;
+namespace RestbSDK\Query\Vision\V2\Multipredict;
 
 use \SDKRuntime\Attributes\Required;
 use \SDKRuntime\Request\QueryParams;
 
-final class ClientKeyImageUrlModelIdQuery extends QueryParams
+final class Get extends QueryParams
 {
     #[Required]
     public string $client_key;
