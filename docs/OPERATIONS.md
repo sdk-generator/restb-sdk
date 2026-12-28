@@ -1,20 +1,20 @@
 # Restb.ai SDK for PHP: operations
 
+[All 4 operations](#operation-index) are available under `RestbSDK\Api`. Each link opens the generated method, including the argument types and return type. See the [quick start](../README.md#quick-start) to configure a connector.
+
 ## DTO imports
 
-In the Runtime 4 preview, named DTOs follow the schema hierarchy. Inline DTOs follow the route and HTTP verb. See [`Post`](../src/DTOs/Vision/V2/Predict/Post.php) in this SDK.
+Named DTOs follow the schema hierarchy. Inline DTOs follow the route and HTTP verb. See [`Post`](../src/DTOs/Vision/V2/Predict/Post.php) in this SDK.
 
 ```php
 use \RestbSDK\DTOs\Vision\V2\Predict\Post;
 ```
 
-## Runtime 3 operation index
+## Operation index
 
-4 operations. Each is a static method of a facade class (`RestbSDK\...`); configure the SDK once with `RestbAiVisionAPISDK::configure()`, then call them. The same operations are available on a connection object: `Client::connect($configuration)->resource(ResourceClass::class)`.
-
-| Operation | HTTP | Path | Call |
+| Operation | HTTP | Path | Method under `RestbSDK\Api` |
 | --- | --- | --- | --- |
-| Run several models on an image (image by URL) | GET | `/vision/v2/multipredict` | `Vision\V2\Multipredict::get()` |
-| Run several models on an image (image as base64 in the body) | POST | `/vision/v2/multipredict` | `Vision\V2\Multipredict::post()` |
-| Run one model on an image (image by URL) | GET | `/vision/v2/predict` | `Vision\V2\Predict::get()` |
-| Run one model on an image (image as base64 in the body) | POST | `/vision/v2/predict` | `Vision\V2\Predict::post()` |
+| Run several models on an image (image by URL) | GET | `/vision/v2/multipredict` | [`Vision\V2\MultipredictApi::get()`](../src/Api/Vision/V2/MultipredictApi.php#L16) |
+| Run several models on an image (image as base64 in the body) | POST | `/vision/v2/multipredict` | [`Vision\V2\MultipredictApi::post()`](../src/Api/Vision/V2/MultipredictApi.php#L31) |
+| Run one model on an image (image by URL) | GET | `/vision/v2/predict` | [`Vision\V2\PredictApi::get()`](../src/Api/Vision/V2/PredictApi.php#L16) |
+| Run one model on an image (image as base64 in the body) | POST | `/vision/v2/predict` | [`Vision\V2\PredictApi::post()`](../src/Api/Vision/V2/PredictApi.php#L31) |
