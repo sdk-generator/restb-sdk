@@ -11,77 +11,64 @@ Send a photo by URL or as base64 and get the predictions of one or several Restb
 
 > Unofficial. Not affiliated with, endorsed by or supported by Restb.ai. See [NOTICE.md](NOTICE.md).
 
-## Why this SDK
-
-- `predict` and `multipredict`, by URL (GET) or by image (POST).
-- US and EU hosts: set the one you contracted.
-- Small and dependency-light.
-- **Generated from the contract, never edited by hand.** `src/` is produced from `contract/restb.json` by [sdk-generator](https://github.com/sdk-generator/sdk-generator) on top of the shared [sdk-runtime](https://github.com/sdk-generator/sdk-runtime): when the contract changes you regenerate, you do not patch.
-- **Typed end to end.** 4 operations with typed inputs and responses. A request is a model whose fields are checked where you assign them (PHP 8.4 property hooks); an answer is a model; a list is a typed collection. PHPStan at the maximum level reports no error on the whole SDK.
-- **One way to fail.** An HTTP answer the contract does not declare as success is an `ApiException` that keeps the raw response and, when the API documents it, the decoded error as a model. Network failures keep their own type.
-- **Production controls included.** PSR-18 HTTP client (Guzzle by default), timeouts (30 s / 10 s by default), retries with `Retry-After`, redirect policy, middleware and per-environment servers, all in one `Configuration` object.
-
 ## Install
 
-PHP 8.4 or later. The package uses sdk-runtime 3.x.
+Version `0.5.0` requires PHP 8.4 or later. Composer installs [SDK Runtime 5](https://github.com/sdk-generator/sdk-runtime/tree/v5.0.0), [SDK Client](https://github.com/sdk-generator/sdk-client) and [Typed Array 2](https://github.com/sdk-generator/typed-array) with the SDK.
 
 ```bash
-composer require sdk-generator/restb-sdk
+composer require "sdk-generator/restb-sdk:^0.5.0"
 ```
 
 ## Quick start
 
+Request predictions for a sample image. This call can consume account credits. The key is part of the query string, so avoid logging the URL. Set `RESTB_CLIENT_KEY` in your environment.
+
 ```php
 <?php
-use RestbSDK\Configuration;
-use RestbSDK\RestbAiVisionAPISDK;
-use RestbSDK\Params\Query\Vision\V2\Multipredict\Get as MultipredictParams;
-use RestbSDK\Vision\V2\Multipredict;
+require __DIR__ . '/vendor/autoload.php';
 
-RestbAiVisionAPISDK::configure(new Configuration()); // https://api-us.restb.ai by default
+use \RestbSDK\Api\Vision\V2\MultipredictApi;
+use \RestbSDK\Query\Vision\V2\Multipredict\Get as PredictionQuery;
+use \SDKRuntime\Connector;
 
-$result = Multipredict::get(new MultipredictParams(
-    client_key: getenv('RESTB_CLIENT_KEY') ?: '',
-    model_id: 're_roomtype_global_v2,re_features_v4',
-    image_url: 'https://demo.restb.ai/images/demo/demo-1.jpg',
-));
+$key = getenv('RESTB_CLIENT_KEY') ?: throw new RuntimeException('Set RESTB_CLIENT_KEY.');
+$connector = new Connector(MultipredictApi::SERVERS[0]['url'], http_errors: true);
 
-echo json_encode($result), "\n";
+$query = new PredictionQuery([
+    'client_key' => $key,
+    'model_id' => 're_roomtype_global_v2,re_features_v4',
+    'image_url' => 'https://demo.restb.ai/images/demo/demo-1.jpg',
+]);
+$results = MultipredictApi::get($query, connector: $connector);
+echo json_encode($results, JSON_THROW_ON_ERROR), "\n";
 ```
 
-The same example is in [examples/quickstart.php](examples/quickstart.php). Every operation is listed in [docs/OPERATIONS.md](docs/OPERATIONS.md).
+Run [examples/quickstart.php](examples/quickstart.php) from a checkout after `composer install`. Browse the [operation index](docs/OPERATIONS.md#operation-index) for all 4 calls and their signatures.
+
+## Upgrading from 0.4.0
+
+The generated classes and method signatures have changed. The [previous guide](https://github.com/sdk-generator/restb-sdk/blob/v0.4.0/README.md) covers the earlier release.
+
+- Import resources from `RestbSDK\Api` and check the [DTO imports](docs/OPERATIONS.md#dto-imports). Named DTOs follow the schema hierarchy. Inline DTOs follow their route.
+- Replace `Configuration` with `SDKRuntime\Connector`. Pass `connector:` to keep accounts separate, or call `\RestbSDK\RestbSDK::connect($connector)` once to set a default for this SDK.
+- PHP checks native types on assignment. The runtime checks request constraints before sending. Extra JSON fields on a response DTO can appear in its next payload. Review them before reusing a response as input.
+
+## Handling errors
+
+Keep `http_errors: true` on the connector. Catch `SDKRuntime\ApiException` for HTTP errors and failed response decoding. Read the status with `$error->response->getStatusCode()`. When available, `$error->error` contains the decoded error. A request that fails model validation raises `SDKRuntime\Models\ValidationException` before any HTTP call.
 
 ## What it covers
 
-4 operations. The biggest areas:
+4 operations. The table lists the largest areas.
 
 | Area | Operations |
 | --- | --- |
 | `vision` | 4 |
 
-## Handling errors
-
-```php
-use SDKGenerator\Runtime\ApiException;
-
-try {
-    // ... any call from the quick start
-} catch (ApiException $e) {
-    echo $e->response->status, "\n";   // the HTTP status
-    echo $e->response->body, "\n";     // the raw body, always kept
-    var_dump($e->error);                // the decoded error model, when the API documents one
-}
-```
-
-## Configuration
-
-`Configuration` is the only place to set anything: `baseUrl`, `securityCredentials`, `headers`, `timeout`, `connectTimeout`, `retryPolicy`, `redirectPolicy`, `middleware`, `httpClient` (any PSR-18 client), `serverVariables`. Use `Client::connect($configuration)` instead of the static facades when you need several independent connections.
-
 ## Good to know
 
 - Restb.ai keeps its documentation behind a client login: this contract is deliberately small and its answers are free-form JSON (see NOTICE.md).
-- The public SDK follows the API contract. Pin a compatible version and review the changelog before upgrading.
-- The SDK has been checked against its contract (generation, static analysis, serialization of requests); it has not been run against the live service unless the section above says so. Use test credentials first.
+- The quick start was checked with a simulated HTTP response. Run it against a test account or development endpoint before using real data.
 
 ## Documentation
 
